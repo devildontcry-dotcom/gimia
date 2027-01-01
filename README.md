@@ -65,3 +65,20 @@ Las pautas de respaldo son orientativas y generales; no sustituyen una explicaci
 - Cuenta las series marcadas como completadas y estima el volumen registrado (kg × repeticiones).
 - Clasifica el volumen semanal como bajo, medio o alto mediante umbrales orientativos.
 - Conserva el almacenamiento local `gymia-data` y los entrenamientos ya guardados.
+
+
+## GymIA 3.5 · Fichas de ejercicio y recuperación muscular
+
+- Cada ejercicio de la biblioteca abre una ficha emergente con descripción, músculos, material, pasos, consejos y datos técnicos disponibles.
+- Se elimina el desplegable separado de explicación y consejos de las tarjetas.
+- Todos los ejercicios muestran una ilustración: se reutilizan las imágenes de la ficha cuando existen y se emplea una ilustración esquemática GymIA como alternativa.
+- El mapa muscular muestra un porcentaje orientativo de recuperación: parte del 100% en reposo y desciende según las series completadas recientemente, recuperándose gradualmente con el paso del tiempo. La barra cambia de verde a rojo.
+- Se conserva la clave local `gymia-data` para no borrar rutinas ni entrenamientos guardados.
+
+
+## GymIA 3.7 · Calendario y generador de rutinas
+- Calendario semanal configurable de lunes a domingo, con selección de rutina o descanso por día.
+- El plan de hoy en Inicio consulta el calendario guardado.
+- Generador local de propuestas según días disponibles, objetivo, duración y tipo de entrenamiento.
+- Las rutinas generadas se pueden guardar y editar desde Mis rutinas.
+- El generador es un sistema integrado basado en plantillas y reglas, no una IA conversacional ni un servicio externo; funciona sin API.
