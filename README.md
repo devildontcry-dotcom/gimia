@@ -49,3 +49,19 @@ GymIA carga el catálogo RepDB (708 ejercicios) desde https://exercise-dataset.c
 - Biblioteca y fichas con tarjetas visuales mejoradas.
 - Se mantiene el almacenamiento local `gymia-data` para conservar rutinas, entrenamientos y mediciones.
 - Caché del service worker actualizada para facilitar la instalación de esta versión.
+
+
+## GymIA 3.2 · Biblioteca en español
+- Traducción al español de los ejercicios de pecho con nombres en inglés que quedaban pendientes.
+- Se aceptan registros del catálogo remoto aunque solo tengan nombre en inglés; se aplica traducción y normalización al mostrarlos.
+- Fichas con descripción, pasos y consejos de ejecución de respaldo cuando el catálogo no aporta esos campos en español.
+- Ilustraciones SVG originales en la línea verde lima de GymIA para los ejercicios sin imágenes.
+- Caché renovada para forzar la actualización de la biblioteca.
+
+Las pautas de respaldo son orientativas y generales; no sustituyen una explicación técnica específica del fabricante o de un profesional.
+
+## GymIA 3.4 · Mapa muscular
+- Nuevo apartado en Inicio con carga por grupo muscular de los últimos 7 días.
+- Cuenta las series marcadas como completadas y estima el volumen registrado (kg × repeticiones).
+- Clasifica el volumen semanal como bajo, medio o alto mediante umbrales orientativos.
+- Conserva el almacenamiento local `gymia-data` y los entrenamientos ya guardados.
