@@ -1,1 +1,25 @@
-# gimia
+# GymIA – PWA para iPhone
+
+## Qué incluye
+- Inicio y rutinas de fuerza iniciales.
+- Registro de series, peso, repeticiones y series completadas.
+- Historial de entrenamientos.
+- Panel de demostración animada con avatar anatómico 3D esquemático y pautas de técnica por ejercicio.
+- Registro de peso, cintura, pecho y cadera.
+- Guardado local en el navegador mediante localStorage.
+- Manifest y service worker para instalación y uso offline.
+
+## Publicación gratuita para instalar en iPhone
+La instalación PWA en iPhone requiere una URL HTTPS. Una opción gratuita es GitHub Pages:
+1. Crea una cuenta en GitHub si no tienes.
+2. Crea un repositorio público llamado `gymia`.
+3. Sube el contenido de esta carpeta a la raíz del repositorio.
+4. En Settings > Pages, activa la publicación desde la rama `main` y carpeta `/ (root)`.
+5. Abre la URL HTTPS que GitHub Pages te indique en Safari en el iPhone.
+6. Pulsa Compartir > Añadir a pantalla de inicio.
+
+## Importante
+Los datos se guardan en el almacenamiento local de Safari/app. Si borras los datos del sitio o desinstalas/limpias el navegador, puedes perderlos. Esta primera versión no tiene sincronización ni exportación de copia de seguridad todavía. Añadiremos exportación/importación antes de considerarla una versión estable.
+
+## Nota sobre las demostraciones 3D
+La primera integración utiliza un avatar anatómico estilizado construido con CSS 3D y animaciones esquemáticas por patrón de movimiento. No es una simulación biomecánica ni un vídeo médico realista; sirve como guía visual inicial. Una fase posterior puede sustituirlo por modelos 3D articulados y animaciones de mayor fidelidad.

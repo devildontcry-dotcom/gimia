@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GymIA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>GymIA</title>
+<style>
+:root{color-scheme:dark;--bg:#101214;--panel:#1b2021;--panel2:#252c2d;--line:#343c3d;--muted:#9ba5a6;--lime:#d1ff55;--white:#f5f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:620px;margin:auto;min-height:100dvh;padding:18px 16px 96px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 22px}.brand{font-weight:900;letter-spacing:1px;font-size:27px}.brand span{color:var(--lime)}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:3px}
+.avatar{border:1px solid var(--line);background:var(--panel2);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;color:var(--lime)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#171b1cF2;border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(16px)}
+.navinner{display:grid;grid-template-columns:repeat(3,1fr);width:min(620px,100%);gap:7px}.navbtn{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:8px 4px;font-size:12px}.navbtn b{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{background:#2b3320;color:var(--lime)}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.hero{background:linear-gradient(135deg,#202820,#1b2021 70%);border-color:#3a4b24}.hero .goal{color:var(--lime);font-weight:750;font-size:20px;margin:5px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{background:#293031;border-radius:12px;padding:12px}.stat strong{display:block;font-size:25px;color:var(--lime);margin-top:3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:12px;background:var(--lime);color:#14180e;font-weight:800;padding:12px 15px}.btn.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}.btn.full{width:100%}.btn:disabled{opacity:.45}
+.pill{font-size:11px;color:var(--lime);background:#303b20;border-radius:20px;padding:5px 9px}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exercise-name{font-weight:650}.setgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:#111516;border:1px solid var(--line);color:var(--white);border-radius:9px;padding:10px;min-width:0}
+.checkline{display:flex;align-items:center;gap:9px;margin-top:10px;color:var(--muted);font-size:13px}.checkline input{accent-color:var(--lime);width:18px;height:18px}
+.progress{height:7px;background:#343a3b;border-radius:9px;overflow:hidden;margin:12px 0 5px}.progress span{display:block;height:100%;background:var(--lime);width:0}
+.day{display:flex;align-items:center;justify-content:space-between;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:9px 0;cursor:pointer}.day strong{display:block}.day small{color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{padding:22px;text-align:center;color:var(--muted)}.record{border-top:1px solid var(--line);padding:11px 0}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--lime);color:#111;padding:10px 15px;border-radius:20px;font-size:13px;font-weight:700;display:none;z-index:10}
+footer{text-align:center;color:#687273;font-size:10px;margin-top:24px}
+
+.demo-btn{margin-top:10px;border:1px solid #53652b;background:#28321d;color:var(--lime);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}
+.modal{position:fixed;inset:0;z-index:20;background:#050707ed;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex}.modalbox{width:min(620px,100%);max-height:92dvh;overflow:auto;background:#171c1d;border:1px solid #3b4546;border-radius:22px;padding:17px}
+.stage{height:310px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#34413b 0,#1d2826 38%,#111718 78%);perspective:700px;display:flex;align-items:center;justify-content:center}
+.stage:after{content:"";position:absolute;bottom:18px;width:180px;height:24px;border-radius:50%;background:#0008;filter:blur(10px)}
+.avatar3d{position:relative;width:170px;height:270px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(3deg);z-index:1}
+.head3d{position:absolute;top:3px;left:67px;width:39px;height:47px;border-radius:45% 45% 42% 42%;background:linear-gradient(110deg,#f0c39b,#a96c4b 62%,#70432f);box-shadow:inset -7px -2px 9px #522f24}
+.neck3d{position:absolute;top:43px;left:79px;width:17px;height:23px;background:linear-gradient(90deg,#9a5d40,#e3ae83,#75442e);border-radius:5px}
+.torso3d{position:absolute;top:58px;left:48px;width:76px;height:100px;border-radius:26px 26px 18px 18px;background:linear-gradient(90deg,#74432f,#d18d65 28%,#efb58a 53%,#8d5038);box-shadow:inset -12px 0 12px #613925;transform:rotateX(4deg)}
+.pec{position:absolute;top:13px;width:32px;height:27px;border-radius:45%;background:linear-gradient(135deg,#efb58a,#a96348);box-shadow:inset -4px -3px 5px #7d4433}.pec.left{left:5px}.pec.right{right:5px}
+.abs{position:absolute;top:45px;left:22px;width:32px;height:42px;border-radius:8px;background:repeating-linear-gradient(180deg,#d8946c 0 10px,#9b5b43 11px 13px);opacity:.85}
+.arm3d{position:absolute;top:68px;width:20px;height:83px;border-radius:14px;background:linear-gradient(90deg,#79442f,#e8aa80 45%,#9a583d);transform-origin:top center;box-shadow:inset -5px 0 6px #603a2d}
+.arm3d.left{left:32px;transform:rotate(25deg)}.arm3d.right{right:32px;transform:rotate(-25deg)}
+.forearm{position:absolute;top:68px;left:1px;width:17px;height:70px;border-radius:13px;background:linear-gradient(90deg,#804832,#e4a77d 48%,#8b4e37);transform-origin:top center}
+.arm3d.left .forearm{transform:rotate(-20deg)}.arm3d.right .forearm{transform:rotate(20deg)}
+.leg3d{position:absolute;top:150px;width:29px;height:112px;border-radius:13px 13px 15px 15px;background:linear-gradient(90deg,#70402e,#d18a63 45%,#8b4d37);transform-origin:top center;box-shadow:inset -6px 0 7px #603a2d}
+.leg3d.left{left:52px}.leg3d.right{right:52px}
+.leg3d:after{content:"";position:absolute;bottom:-8px;left:-2px;width:34px;height:13px;border-radius:9px;background:linear-gradient(90deg,#252c2d,#596263)}
+.avatar3d.press .arm3d.left{animation:pressL 2.4s ease-in-out infinite}.avatar3d.press .arm3d.right{animation:pressR 2.4s ease-in-out infinite}
+.avatar3d.raise .arm3d.left{animation:raiseL 2.4s ease-in-out infinite}.avatar3d.raise .arm3d.right{animation:raiseR 2.4s ease-in-out infinite}
+.avatar3d.pull .arm3d.left{animation:pullL 2.4s ease-in-out infinite}.avatar3d.pull .arm3d.right{animation:pullR 2.4s ease-in-out infinite}
+.avatar3d.leg .leg3d.left{animation:legMove 2.4s ease-in-out infinite}.avatar3d.leg .leg3d.right{animation:legMove 2.4s ease-in-out infinite}
+@keyframes pressL{0%,100%{transform:rotate(35deg)}50%{transform:rotate(5deg)}}@keyframes pressR{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(-5deg)}}
+@keyframes raiseL{0%,100%{transform:rotate(25deg)}50%{transform:rotate(-75deg)}}@keyframes raiseR{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(75deg)}}
+@keyframes pullL{0%,100%{transform:rotate(-85deg)}50%{transform:rotate(15deg)}}@keyframes pullR{0%,100%{transform:rotate(85deg)}50%{transform:rotate(-15deg)}}
+@keyframes legMove{0%,100%{transform:rotate(0)}50%{transform:rotate(24deg)}}
+.muscle-tag{display:inline-block;background:#354322;color:#d1ff55;border-radius:20px;padding:5px 9px;font-size:11px;margin:3px 3px 0 0}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">GYM<span>IA</span></div><div class="eyebrow">TU ENTRENADOR PERSONAL</div></div><div class="avatar">●</div></header>
+<main id="view"></main>
+<footer>GYMIA · DATOS GUARDADOS EN ESTE DISPOSITIVO</footer>
+</div>
+<nav><div class="navinner">
+<button class="navbtn active" data-tab="home"><b>⌂</b>Inicio</button>
+<button class="navbtn" data-tab="workouts"><b>✦</b>Rutinas</button>
+<button class="navbtn" data-tab="progress"><b>◷</b>Progreso</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-label="Demostración de ejercicio">
+ <div class="modalbox">
+  <div class="row"><div><div class="eyebrow">DEMOSTRACIÓN ANIMADA</div><h2 id="demoTitle" style="margin:5px 0">Ejercicio</h2></div><button class="btn secondary" id="closeDemo">Cerrar ✕</button></div>
+  <div class="stage"><div class="avatar3d press" id="avatar3d"><div class="head3d"></div><div class="neck3d"></div><div class="torso3d"><div class="pec left"></div><div class="pec right"></div><div class="abs"></div></div><div class="arm3d left"><div class="forearm"></div></div><div class="arm3d right"><div class="forearm"></div></div><div class="leg3d left"></div><div class="leg3d right"></div></div></div>
+  <div class="card" style="margin-bottom:0"><div class="eyebrow">MÚSCULOS PRINCIPALES</div><div id="demoMuscles"></div><h2 style="margin:15px 0 6px">Pautas de ejecución</h2><p class="muted small" id="demoTips" style="line-height:1.55;margin:0"></p><p class="muted small" style="margin:12px 0 0">Animación esquemática orientativa. Ajusta la técnica a la máquina y sigue las indicaciones de un profesional si tienes dudas.</p></div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const defaultRoutines=[
+ {id:"push",name:"Empuje",sub:"Pecho · Hombros · Tríceps",exercises:["Press de pecho en máquina","Press inclinado en máquina","Elevaciones laterales","Extensión de tríceps en polea"]},
+ {id:"pull",name:"Tirón",sub:"Espalda · Bíceps",exercises:["Jalón al pecho","Remo sentado","Pájaros en máquina","Curl de bíceps"]},
+ {id:"legs",name:"Piernas",sub:"Cuádriceps · Femoral · Glúteos",exercises:["Prensa de piernas","Extensión de cuádriceps","Curl femoral sentado","Hip thrust en máquina"]},
+ {id:"upper",name:"Torso / complementos",sub:"Sesión adicional adaptable",exercises:["Press de pecho","Remo en máquina","Elevaciones laterales","Curl de bíceps"]}
+];
+let data=load();
+let currentTab="home", activeRoutine="push", sessionDraft=[];
+function load(){try{return JSON.parse(localStorage.getItem("gymia-data"))||{routines:defaultRoutines,workouts:[],measurements:[]}}catch(e){return{routines:defaultRoutines,workouts:[],measurements:[]}}}
+function save(){localStorage.setItem("gymia-data",JSON.stringify(data))}
+function toast(msg){let t=$("#toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
+function dateLabel(d){return new Date(d).toLocaleDateString("es-ES",{day:"2-digit",month:"short",year:"numeric"})}
+function go(tab){currentTab=tab;document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));render()}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function render(){
+ const v=$("#view");
+ if(currentTab==="home") v.innerHTML=homeHTML();
+ if(currentTab==="workouts") v.innerHTML=workoutsHTML();
+ if(currentTab==="progress") v.innerHTML=progressHTML();
+ bind();
+}
+function homeHTML(){
+ let latest=data.measurements.at(-1),week=data.workouts.filter(w=>Date.now()-new Date(w.date).getTime()<7*864e5).length;
+ return `<section class="card hero"><div class="eyebrow">TU OBJETIVO</div><div class="goal">Recomposición corporal</div><div class="muted small">Perder grasa · Mantener y ganar músculo</div><div class="stats"><div class="stat"><span class="muted small">Último peso</span><strong>${latest?.weight||"—"} <small>kg</small></strong></div><div class="stat"><span class="muted small">Sesiones · 7 días</span><strong>${week}</strong></div></div></section>
+ <div class="row"><h2>Tu actividad</h2><span class="pill">${data.workouts.length} entrenamientos guardados</span></div>
+ <section class="card"><div class="row"><div><div class="eyebrow">PLAN DE FUERZA</div><h2 style="margin:5px 0">Empieza a entrenar</h2><div class="muted small">Registra pesos, repeticiones y series.</div></div><span style="font-size:28px">🏋️</span></div><button class="btn full" style="margin-top:14px" data-action="start" data-id="push">Iniciar entrenamiento</button></section>
+ <h2>Mis rutinas</h2>${data.routines.map(r=>`<div class="day" data-action="start" data-id="${r.id}"><div><strong>${r.name}</strong><small>${r.sub} · ${r.exercises.length} ejercicios</small></div><span class="pill">Empezar →</span></div>`).join("")}
+ <section class="card"><div class="row"><h2 style="margin:0">Último entrenamiento</h2><span class="muted small">${data.workouts.length?dateLabel(data.workouts.at(-1).date):"Sin registros"}</span></div><p class="muted small">${data.workouts.length?data.workouts.at(-1).routineName:"Cuando termines tu primera sesión aparecerá aquí."}</p></section>`;
+}
+function workoutsHTML(){return `<h1>Mis rutinas</h1><p class="muted small">Selecciona una sesión para registrar tu trabajo.</p>${data.routines.map(r=>`<div class="day" data-action="start" data-id="${r.id}"><div><strong>${r.name}</strong><small>${r.sub}</small></div><span class="pill">${r.exercises.length} ejercicios　›</span></div>`).join("")}<section class="card"><h2>Historial reciente</h2>${data.workouts.length?data.workouts.slice().reverse().slice(0,8).map(w=>`<div class="record"><strong>${w.routineName}</strong><div class="muted small">${dateLabel(w.date)} · ${w.exercises.length} ejercicios</div></div>`).join(""):'<div class="empty">Todavía no hay entrenamientos guardados.</div>'}</section>`}
+function progressHTML(){let m=data.measurements.slice().reverse();return `<h1>Mi progreso</h1><p class="muted small">Registra tus medidas para observar la evolución con el tiempo.</p><section class="card"><h2>Nueva medición</h2><div class="formgrid"><div class="field"><label>Peso (kg)</label><input id="weight" type="number" step=".1" placeholder="82.4"></div><div class="field"><label>Cintura (cm)</label><input id="waist" type="number" step=".1" placeholder="Opcional"></div><div class="field"><label>Pecho (cm)</label><input id="chest" type="number" step=".1" placeholder="Opcional"></div><div class="field"><label>Cadera (cm)</label><input id="hip" type="number" step=".1" placeholder="Opcional"></div></div><button class="btn full" style="margin-top:14px" data-action="measurement">Guardar medición</button></section><section class="card"><h2>Historial corporal</h2>${m.length?m.map(x=>`<div class="record"><div class="row"><strong>${x.weight} kg</strong><span class="muted small">${dateLabel(x.date)}</span></div><div class="muted small">${[x.waist&&"Cintura "+x.waist+" cm",x.chest&&"Pecho "+x.chest+" cm",x.hip&&"Cadera "+x.hip+" cm"].filter(Boolean).join(" · ")||"Sin medidas adicionales"}</div></div>`).join(""):'<div class="empty">Aún no has guardado mediciones.</div>'}</section><section class="card"><h2>Fotos de evolución</h2><p class="muted small">La comparación fotográfica se añadirá en una próxima versión. Por ahora puedes guardar tus medidas corporales.</p></section>`}
+function startSession(id){let r=data.routines.find(x=>x.id===id);if(!r)return;activeRoutine=id;sessionDraft=r.exercises.map(name=>({name,sets:[{weight:"",reps:"",done:false},{weight:"",reps:"",done:false},{weight:"",reps:"",done:false}]}));currentTab="session";document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));renderSession(r)}
+function renderSession(r){let v=$("#view");v.innerHTML=`<button class="btn secondary" data-action="back">← Rutinas</button><div style="margin:17px 0"><div class="eyebrow">ENTRENAMIENTO EN CURSO</div><h1>${r.name}</h1><p class="muted small">${r.sub}</p></div><div class="progress"><span id="sessionProgress"></span></div><div class="muted small" id="sessionCount"></div>${sessionDraft.map((e,i)=>`<section class="card"><div class="row"><h2 style="margin:0">${e.name}</h2><span class="pill">${e.sets.length} series</span></div>${e.sets.map((s,j)=>`<div class="exercise"><div class="muted small">Serie ${j+1}</div><div class="setgrid"><div class="field"><label>Peso · kg</label><input type="number" inputmode="decimal" data-ex="${i}" data-set="${j}" data-key="weight" value="${s.weight}" placeholder="0"></div><div class="field"><label>Repeticiones</label><input type="number" inputmode="numeric" data-ex="${i}" data-set="${j}" data-key="reps" value="${s.reps}" placeholder="0"></div><div class="field"><label>Hecha</label><label class="checkline"><input type="checkbox" data-ex="${i}" data-set="${j}" data-key="done" ${s.done?"checked":""}> OK</label></div></div></div>`).join("")}<button class="btn secondary small" data-action="addset" data-index="${i}">＋ Añadir serie</button><button class="demo-btn" data-action="demo" data-exercise="${encodeURIComponent(e.name)}">▶ Ver demostración 3D</button></section>`).join("")}<button class="btn full" data-action="finish">Guardar entrenamiento</button>`;
+ updateSessionCount();bindSession();}
+function updateSessionCount(){let all=sessionDraft.reduce((n,e)=>n+e.sets.length,0),done=sessionDraft.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);$("#sessionCount").textContent=`${done} de ${all} series completadas`;$("#sessionProgress").style.width=(all?done/all*100:0)+"%"}
+function bindSession(){document.querySelectorAll("[data-ex][data-key]").forEach(el=>el.addEventListener("change",()=>{let e=+el.dataset.ex,s=+el.dataset.set,k=el.dataset.key;sessionDraft[e].sets[s][k]=k==="done"?el.checked:el.value;updateSessionCount()}));document.querySelectorAll("[data-action]").forEach(el=>el.addEventListener("click",()=>action(el)))}
+function bind(){document.querySelectorAll("[data-action]").forEach(el=>el.addEventListener("click",()=>action(el)))}
+function action(el){let a=el.dataset.action;if(a==="demo"){showDemo(decodeURIComponent(el.dataset.exercise));return}if(a==="start")startSession(el.dataset.id);if(a==="back")go("workouts");if(a==="addset"){sessionDraft[+el.dataset.index].sets.push({weight:"",reps:"",done:false});renderSession(data.routines.find(x=>x.id===activeRoutine))}if(a==="finish"){let r=data.routines.find(x=>x.id===activeRoutine);data.workouts.push({date:new Date().toISOString(),routineId:r.id,routineName:r.name,exercises:sessionDraft.map(e=>({name:e.name,sets:e.sets}))});save();toast("Entrenamiento guardado");go("home")}if(a==="measurement"){let w=$("#weight").value;if(!w){toast("Introduce tu peso para guardar");return}data.measurements.push({date:new Date().toISOString(),weight:w,waist:$("#waist").value,chest:$("#chest").value,hip:$("#hip").value});save();toast("Medición guardada");render()}}
+
+function showDemo(name){
+ const avatar=$("#avatar3d"), title=$("#demoTitle"), muscles=$("#demoMuscles"), tips=$("#demoTips");
+ let mode="press", groups=["Pectoral mayor","Tríceps","Deltoides anterior"], tip="Mantén la espalda apoyada, coloca las manos alineadas con el pecho y empuja sin bloquear bruscamente los codos. Regresa lentamente y controla el peso.";
+ const n=name.toLowerCase();
+ if(n.includes("lateral")){mode="raise";groups=["Deltoides medio","Trapecio (estabilización)"];tip="Eleva los brazos lateralmente con los codos ligeramente flexionados. Evita impulsarte con el tronco y no subas los hombros hacia las orejas."}
+ else if(n.includes("jalón")||n.includes("remo")||n.includes("pájaros")){mode="pull";groups=n.includes("pájaros")?["Deltoides posterior","Trapecio medio"]:["Dorsal ancho","Romboides","Bíceps"];tip="Mantén el tronco estable, inicia el movimiento desde la espalda y evita balancearte. Controla también la fase de retorno."}
+ else if(n.includes("piernas")||n.includes("prensa")||n.includes("cuádriceps")||n.includes("femoral")||n.includes("hip thrust")){mode="leg";groups=n.includes("femoral")?["Isquiotibiales","Gemelos"]:n.includes("hip thrust")?["Glúteo mayor","Isquiotibiales"]:["Cuádriceps","Glúteo mayor"];tip="Alinea las rodillas con los pies y realiza el recorrido sin rebotes. Mantén el control durante la bajada y evita bloquear las articulaciones."}
+ else if(n.includes("tríceps")){mode="pull";groups=["Tríceps braquial"];tip="Mantén los codos cerca del cuerpo y extiende los antebrazos sin mover los hombros. Regresa despacio, sin perder la postura."}
+ else if(n.includes("bíceps")){mode="press";groups=["Bíceps braquial","Braquial"];tip="Mantén los codos cerca del torso y evita balancear la espalda. Sube y baja de forma controlada."}
+ else if(n.includes("inclinado")){mode="press";groups=["Pectoral mayor (porción clavicular)","Tríceps","Deltoides anterior"];tip="Apoya bien la espalda y empuja siguiendo la trayectoria de la máquina. Evita arquear excesivamente la zona lumbar."}
+ avatar.className="avatar3d "+mode;
+ title.textContent=name;muscles.innerHTML=groups.map(g=>`<span class="muscle-tag">${g}</span>`).join("");tips.textContent=tip;
+ $("#demoModal").classList.add("open");
+}
+$("#closeDemo").addEventListener("click",()=>$("#demoModal").classList.remove("open"));
+$("#demoModal").addEventListener("click",e=>{if(e.target.id==="demoModal")$("#demoModal").classList.remove("open")});
+
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
