@@ -25,7 +25,7 @@ Los datos se guardan en el almacenamiento local de Safari/app. Si borras los dat
 La primera integración utiliza un avatar anatómico estilizado construido con CSS 3D y animaciones esquemáticas por patrón de movimiento. No es una simulación biomecánica ni un vídeo médico realista; sirve como guía visual inicial. Una fase posterior puede sustituirlo por modelos 3D articulados y animaciones de mayor fidelidad.
 
 
-## GymIA 2.0 – mejoras de entrenamiento
+## GymIA 2.1 – mejoras de entrenamiento
 - Crear rutinas personalizadas con nombre, descripción y lista de ejercicios.
 - Editar las rutinas existentes sin borrar el historial guardado.
 - Registrar series, peso, repeticiones y series completadas.
@@ -33,3 +33,7 @@ La primera integración utiliza un avatar anatómico estilizado construido con C
 - Los datos siguen guardándose en el almacenamiento local del navegador/dispositivo.
 
 Al publicar esta versión, sustituye los archivos anteriores del repositorio por el contenido de este ZIP. El cambio de caché del service worker permite descargar la nueva versión.
+
+
+## Biblioteca de ejercicios (2.1)
+Incluye una biblioteca integrada con búsqueda por nombre y filtros por grupo muscular. Pulsa cualquier ejercicio para añadirlo a la rutina; no hace falta escribirlo manualmente.
