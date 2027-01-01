@@ -37,3 +37,15 @@ Al publicar esta versión, sustituye los archivos anteriores del repositorio por
 
 ## Biblioteca de ejercicios (2.1)
 Incluye una biblioteca integrada con búsqueda por nombre y filtros por grupo muscular. Pulsa cualquier ejercicio para añadirlo a la rutina; no hace falta escribirlo manualmente.
+
+
+## Biblioteca ampliada
+GymIA carga el catálogo RepDB (708 ejercicios) desde https://exercise-dataset.com/exercises.json cuando hay conexión. Incluye nombres, descripciones, instrucciones, consejos e ilustraciones en dos posiciones cuando están disponibles. La licencia gratuita exige atribución visible a RepDB: https://repdb.co. El catálogo completo se descarga al abrir la biblioteca; las imágenes se cargan bajo demanda.
+
+
+## GymIA 3.1 · Renovación visual
+- Interfaz oscura renovada con verde lima, tarjetas y botones de mayor contraste.
+- Inicio reorganizado con acceso directo a entrenamiento, rutinas y biblioteca.
+- Biblioteca y fichas con tarjetas visuales mejoradas.
+- Se mantiene el almacenamiento local `gymia-data` para conservar rutinas, entrenamientos y mediciones.
+- Caché del service worker actualizada para facilitar la instalación de esta versión.
