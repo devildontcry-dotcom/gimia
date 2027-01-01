@@ -76,9 +76,16 @@ Las pautas de respaldo son orientativas y generales; no sustituyen una explicaci
 - Se conserva la clave local `gymia-data` para no borrar rutinas ni entrenamientos guardados.
 
 
-## GymIA 3.7 · Calendario y generador de rutinas
+## GymIA 3.8 · Calendario y generador de rutinas
 - Calendario semanal configurable de lunes a domingo, con selección de rutina o descanso por día.
 - El plan de hoy en Inicio consulta el calendario guardado.
 - Generador local de propuestas según días disponibles, objetivo, duración y tipo de entrenamiento.
 - Las rutinas generadas se pueden guardar y editar desde Mis rutinas.
 - El generador es un sistema integrado basado en plantillas y reglas, no una IA conversacional ni un servicio externo; funciona sin API.
+
+
+## GymIA 3.8
+- Calendario semanal configurable por grupos musculares.
+- El plan de hoy inicia una sesión de ejercicios del grupo elegido.
+- IMC recalculado al escribir peso o altura, admitiendo coma decimal.
+- Mapa muscular sin contadores de series ni volumen; al tocar un músculo muestra días, ejercicios y fechas completados.
