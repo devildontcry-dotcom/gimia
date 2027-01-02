@@ -89,3 +89,12 @@ Las pautas de respaldo son orientativas y generales; no sustituyen una explicaci
 - El plan de hoy inicia una sesión de ejercicios del grupo elegido.
 - IMC recalculado al escribir peso o altura, admitiendo coma decimal.
 - Mapa muscular sin contadores de series ni volumen; al tocar un músculo muestra días, ejercicios y fechas completados.
+
+
+## GymIA 3.9 · Calendario doble, cardio y natación
+- Dos selectores de grupos/actividades por cada día del calendario.
+- Generador local de rutinas que usa los grupos configurados y asigna las propuestas a cada día.
+- Eliminación de rutinas con botón × y confirmación; conserva el historial.
+- Biblioteca ampliada con cardio y estilos de natación: crol, espalda, braza, mariposa, estilos combinados y técnica con tabla.
+- El buscador de la biblioteca permite localizar los ejercicios de cardio y natación en la categoría Cardio.
+- Los ejercicios sin imágenes de origen mantienen ilustraciones esquemáticas generadas por GymIA como alternativa; no son fotografías reales.
