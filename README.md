@@ -98,3 +98,18 @@ Las pautas de respaldo son orientativas y generales; no sustituyen una explicaci
 - Biblioteca ampliada con cardio y estilos de natación: crol, espalda, braza, mariposa, estilos combinados y técnica con tabla.
 - El buscador de la biblioteca permite localizar los ejercicios de cardio y natación en la categoría Cardio.
 - Los ejercicios sin imágenes de origen mantienen ilustraciones esquemáticas generadas por GymIA como alternativa; no son fotografías reales.
+
+
+## GymIA 3.11
+- Fotos de evolución: dos opciones independientes, usar cámara del teléfono o seleccionar imágenes desde Fotos/biblioteca.
+- La cámara solicita captura de imagen y la biblioteca permite seleccionar varias fotos.
+- Las imágenes siguen guardándose localmente en IndexedDB; no se envían a ningún servidor.
+
+
+## GymIA 3.12 – progreso de fuerza
+- La pestaña inferior Progreso incorpora una gráfica de evolución del peso levantado por ejercicio.
+- La gráfica utiliza las series marcadas como completadas y con peso registrado en los entrenamientos guardados.
+- Filtros de 30 días, 3 meses, 1 año o todo el historial.
+- Muestra el mejor peso del periodo, número de sesiones y volumen acumulado (peso × repeticiones).
+- Se conservan las mediciones corporales y las fotografías de evolución.
+- No requiere introducir los pesos de nuevo: utiliza el historial existente de GymIA.
